@@ -44,4 +44,8 @@ def split_docs(documents, chunk_size = 1000, chunk_overlap=150):
     return split_docs
 
 chunks = split_docs(pdf_docs)
-embeddings = model.encode(chunks)
+if chunks:
+    embeddings = model.encode([chunk.page_content for chunk in chunks])
+    print(f"Successfully generated {len(embeddings)} embeddings!")
+else:
+    print("No chunks found to encode.")
